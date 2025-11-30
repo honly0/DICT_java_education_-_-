@@ -72,8 +72,7 @@ public class Hangman {
 
                 guessed.add(letter);
 
-                // ---------------------- ЕТАП 5–6 ------------------------
-                // Проверка буквы
+                
                 if (word.indexOf(letter) == -1) {
                     System.out.println("That letter doesn't appear in the word");
                     attempts--;
@@ -91,7 +90,7 @@ public class Hangman {
                     }
                 }
 
-                // Проверка победы
+                
                 if (new String(progress).equals(word)) {
                     System.out.println("You guessed the word!");
                     System.out.println("You survived!");
@@ -99,7 +98,7 @@ public class Hangman {
                 }
             }
 
-            // Если попытки закончились
+            
             if (attempts == 0) {
                 System.out.println("You lost!");
             }
