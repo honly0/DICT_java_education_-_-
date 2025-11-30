@@ -51,8 +51,7 @@ public class Hangman {
                 System.out.print("Input a letter: ");
                 String input = sc.nextLine();
 
-                // ---------------------- ЕТАП 7 ------------------------
-                // Проверки корректности ввода
+                
                 if (input.length() != 1) {
                     System.out.println("You should input a single letter");
                     continue;
