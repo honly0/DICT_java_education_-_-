@@ -302,7 +302,7 @@ public class MatrixProcessing {
         return m;
     }
 
-    // ==== 6. Обратная матрица (этап 6) =====================================
+    
 
     private static void inverseMatrix(Scanner sc) {
         System.out.print("Enter matrix size: > ");
@@ -328,12 +328,12 @@ public class MatrixProcessing {
         printMatrix(inv);
     }
 
-    // Метод Гаусса-Жордана для поиска обратной матрицы
+    
     private static double[][] inverseByGaussJordan(double[][] a) {
         int n = a.length;
         double[][] aug = new double[n][2 * n];
 
-        // [A | I]
+        
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 aug[i][j] = a[i][j];
@@ -341,27 +341,27 @@ public class MatrixProcessing {
             aug[i][n + i] = 1.0;
         }
 
-        // Прямой ход
+        
         for (int col = 0; col < n; col++) {
-            // поиск строки с максимальным элементом (для устойчивости)
+            
             int pivot = col;
             for (int i = col + 1; i < n; i++) {
                 if (Math.abs(aug[i][col]) > Math.abs(aug[pivot][col])) {
                     pivot = i;
                 }
             }
-            // поменять строки
+            
             double[] tmp = aug[col];
             aug[col] = aug[pivot];
             aug[pivot] = tmp;
 
             double pivotVal = aug[col][col];
-            // нормируем строку
+            
             for (int j = 0; j < 2 * n; j++) {
                 aug[col][j] /= pivotVal;
             }
 
-            // обнуляем остальные строки в этом столбце
+            
             for (int i = 0; i < n; i++) {
                 if (i == col) continue;
                 double factor = aug[i][col];
@@ -371,7 +371,7 @@ public class MatrixProcessing {
             }
         }
 
-        // правая половина теперь A^{-1}
+        
         double[][] inv = new double[n][n];
         for (int i = 0; i < n; i++) {
             System.arraycopy(aug[i], n, inv[i], 0, n);
