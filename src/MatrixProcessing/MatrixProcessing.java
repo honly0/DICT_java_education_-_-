@@ -170,7 +170,7 @@ public class MatrixProcessing {
         printMatrix(c);
     }
 
-    // ==== 4. Транспонирование (этап 4) =====================================
+    
 
     private static void transposeMenu(Scanner sc) {
         System.out.println("1. Main diagonal");
