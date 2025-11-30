@@ -1,55 +1,98 @@
-package CoffeMachine;
+package CoffeeMachine;
 
 import java.util.Scanner;
 
 public class CoffeeMachine {
-    private final Scanner scanner;
-    private MachineState currentState;
-    private int water;
-    private int milk;
-    private int coffee;
-    private int cups;
-    private int money;
-
-    public CoffeeMachine() {
-        this.scanner = new Scanner(System.in);
-        this.currentState = new ChoosingActionState();
-        this.water = 400;
-        this.milk = 540;
-        this.coffee = 120;
-        this.cups = 9;
-        this.money = 550;
-    }
-
-    public void processInput(String input) {
-        currentState = currentState.handleInput(input, this);
-    }
-
-    // Геттеры и сеттеры
-    public int getWater() { return water; }
-    public void setWater(int water) { this.water = water; }
-
-    public int getMilk() { return milk; }
-    public void setMilk(int milk) { this.milk = milk; }
-
-    public int getCoffee() { return coffee; }
-    public void setCoffee(int coffee) { this.coffee = coffee; }
-
-    public int getCups() { return cups; }
-    public void setCups(int cups) { this.cups = cups; }
-
-    public int getMoney() { return money; }
-    public void setMoney(int money) { this.money = money; }
-
-    public Scanner getScanner() { return scanner; }
 
     public static void main(String[] args) {
-        System.out.println("Write action (buy, fill, take, remaining, exit):");
-        CoffeeMachine machine = new CoffeeMachine();
+        Scanner sc = new Scanner(System.in);
+
+        int water = 400;      // ml
+        int milk = 540;       // ml
+        int beans = 120;      // g
+        int cups = 9;         // disposable cups
+        int money = 550;      // $
 
         while (true) {
-            String input = machine.getScanner().nextLine();
-            machine.processInput(input);
+            System.out.println("Write action (buy, fill, take, remaining, exit): ");
+            String action = sc.nextLine();
+
+            switch (action) {
+                case "buy" -> {
+                    System.out.println("What do you want to buy?");
+                    System.out.println("1 - espresso, 2 - latte, 3 - cappuccino, back - to main menu:");
+
+                    String choice = sc.nextLine();
+
+                    switch (choice) {
+                        case "1" -> { // espresso
+                            if (water >= 250 && beans >= 16 && cups > 0) {
+                                System.out.println("I have enough resources, making you a coffee!");
+                                water -= 250;
+                                beans -= 16;
+                                cups--;
+                                money += 4;
+                            } else System.out.println("Not enough ingredients!");
+                        }
+
+                        case "2" -> { // latte
+                            if (water >= 350 && milk >= 75 && beans >= 20 && cups > 0) {
+                                System.out.println("I have enough resources, making you a coffee!");
+                                water -= 350;
+                                milk -= 75;
+                                beans -= 20;
+                                cups--;
+                                money += 7;
+                            } else System.out.println("Not enough ingredients!");
+                        }
+
+                        case "3" -> { // cappuccino
+                            if (water >= 200 && milk >= 100 && beans >= 12 && cups > 0) {
+                                System.out.println("I have enough resources, making you a coffee!");
+                                water -= 200;
+                                milk -= 100;
+                                beans -= 12;
+                                cups--;
+                                money += 6;
+                            } else System.out.println("Not enough ingredients!");
+                        }
+
+                        case "back" -> {} // просто возврат в меню
+                    }
+                }
+
+                case "fill" -> {
+                    System.out.println("Write how many ml of water you want to add:");
+                    water += Integer.parseInt(sc.nextLine());
+
+                    System.out.println("Write how many ml of milk you want to add:");
+                    milk += Integer.parseInt(sc.nextLine());
+
+                    System.out.println("Write how many grams of coffee beans you want to add:");
+                    beans += Integer.parseInt(sc.nextLine());
+
+                    System.out.println("Write how many disposable cups you want to add:");
+                    cups += Integer.parseInt(sc.nextLine());
+                }
+
+                case "take" -> {
+                    System.out.println("I gave you $" + money);
+                    money = 0;
+                }
+
+                case "remaining" -> {
+                    System.out.println("The coffee machine has:");
+                    System.out.println(water + " ml of water");
+                    System.out.println(milk + " ml of milk");
+                    System.out.println(beans + " g of coffee beans");
+                    System.out.println(cups + " disposable cups");
+                    System.out.println("$" + money + " of money");
+                }
+
+                case "exit" -> {
+                    return;
+                }
+            }
         }
     }
 }
