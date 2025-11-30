@@ -65,15 +65,14 @@ public class CreditCalculator {
             if (payment != null) knownCount++;
             if (periods != null) knownCount++;
 
-            // Якщо задано не рівно два параметри з трьох – це помилка
             if (knownCount != 2) {
                 System.out.println("Incorrect parameters.");
                 return;
             }
 
-            // ---- Вариант 1: считаем КОЛИЧЕСТВО ПЛАТЕЖЕЙ n ----
+            
             if (principal != null && payment != null && periods == null) {
-                // n = log(A / (A - i*P)) / log(1 + i)
+
                 double A = payment;
                 double P = principal;
 
@@ -81,7 +80,7 @@ public class CreditCalculator {
                         Math.log(A / (A - i * P)) / Math.log(1 + i)
                 );
 
-                // Переводим месяцы в годы / месяцы для вывода :contentReference[oaicite:4]{index=4}
+                
                 int years = n / 12;
                 int months = n % 12;
 
@@ -103,15 +102,15 @@ public class CreditCalculator {
                 return;
             }
 
-            // ---- Вариант 2: считаем ЕЖЕМЕСЯЧНЫЙ ПЛАТЕЖ A ----
+            
             if (principal != null && payment == null && periods != null) {
                 double P = principal;
                 int n = periods;
 
-                // A = P * [ i * (1 + i)^n / ((1 + i)^n - 1) ]
+                
                 double pow = Math.pow(1 + i, n);
                 double A = P * (i * pow / (pow - 1));
-                int annuityPayment = (int) Math.ceil(A); // округляем вверх :contentReference[oaicite:5]{index=5}
+                int annuityPayment = (int) Math.ceil(A); 
 
                 System.out.printf("Your annuity payment = %d!%n", annuityPayment);
 
@@ -120,15 +119,14 @@ public class CreditCalculator {
                 return;
             }
 
-            // ---- Вариант 3: считаем ОСНОВНУЮ СУММУ КРЕДИТА P ----
             if (principal == null && payment != null && periods != null) {
                 double A = payment;
                 int n = periods;
 
                 double pow = Math.pow(1 + i, n);
-                // P = A / [ i * (1 + i)^n / ((1 + i)^n - 1) ]
+                
                 double P = A / (i * pow / (pow - 1));
-                int loanPrincipal = (int) Math.floor(P); // округляем вниз :contentReference[oaicite:6]{index=6}
+                int loanPrincipal = (int) Math.floor(P); 
 
                 System.out.printf("Your loan principal = %d!%n", loanPrincipal);
 
@@ -137,14 +135,12 @@ public class CreditCalculator {
                 return;
             }
 
-            // На всякий случай:
+            
             System.out.println("Incorrect parameters.");
         }
     }
 
-    // ----------------- ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ -----------------
 
-    // Парсим положительное целое (используем для periods)
     private static Integer parsePositiveInt(String value) {
         if (value == null) return null;
         try {
@@ -155,7 +151,6 @@ public class CreditCalculator {
         }
     }
 
-    // Парсим положительное число с плавающей точкой (principal, payment, interest)
     private static Double parsePositiveDouble(String value) {
         if (value == null) return null;
         try {
