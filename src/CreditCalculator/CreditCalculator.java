@@ -3,21 +3,21 @@ package CreditCalculator;
 public class CreditCalculator {
 
     public static void main(String[] args) {
-        // Читаем параметры из системных свойств (-Dtype=... и т.д.)
-        String type = System.getProperty("type");          // "diff" или "annuity"
+        
+        String type = System.getProperty("type");          
         String principalStr = System.getProperty("principal");
         String paymentStr = System.getProperty("payment");
         String periodsStr = System.getProperty("periods");
         String interestStr = System.getProperty("interest");
 
-        // Минимальная валидация: обязательны type и interest (для всех корректных вариантов)
+        
         if (type == null || interestStr == null ||
                 (!type.equals("diff") && !type.equals("annuity"))) {
             System.out.println("Incorrect parameters.");
             return;
         }
 
-        // Парсим общие параметры, если они есть
+        
         Double principal = parsePositiveDouble(principalStr);
         Double payment = parsePositiveDouble(paymentStr);
         Integer periods = parsePositiveInt(periodsStr);
@@ -28,12 +28,12 @@ public class CreditCalculator {
             return;
         }
 
-        // Номинальная месячная процентная ставка i
-        double i = interest / 100.0 / 12.0;  // i = interest / (12 * 100) :contentReference[oaicite:0]{index=0}
+        
+        double i = interest / 100.0 / 12.0;  
 
-        // -------- TYPE = DIFF (диференційовані платежі) --------
+        
         if ("diff".equals(type)) {
-            // Для diff по методичці: principal, periods, interest обязательно; payment быть НЕ должно 
+            
             if (principal == null || periods == null || payment != null) {
                 System.out.println("Incorrect parameters.");
                 return;
@@ -42,11 +42,10 @@ public class CreditCalculator {
             double totalPaid = 0.0;
 
             for (int m = 1; m <= periods; m++) {
-                // Формула диференційованого платежу:
-                // Dm = P/n + i * (P - P*(m-1)/n) 
+                
                 double d = principal / periods
                         + i * (principal - principal * (m - 1) / periods);
-                int monthlyPayment = (int) Math.ceil(d); // округлення вгору
+                int monthlyPayment = (int) Math.ceil(d); 
                 totalPaid += monthlyPayment;
 
                 System.out.printf("Month %d: payment is %d%n", m, monthlyPayment);
