@@ -17,9 +17,9 @@ public class TicTacToe {
         System.out.println("---------");
     }
 
-    // Проверка, есть ли победитель
+    
     private static boolean hasWinner(char[][] board, char player) {
-        // строки
+        
         for (int i = 0; i < 3; i++) {
             if (board[i][0] == player &&
                 board[i][1] == player &&
@@ -27,7 +27,7 @@ public class TicTacToe {
                 return true;
             }
         }
-        // столбцы
+        
         for (int j = 0; j < 3; j++) {
             if (board[0][j] == player &&
                 board[1][j] == player &&
@@ -35,7 +35,7 @@ public class TicTacToe {
                 return true;
             }
         }
-        // диагонали
+        
         if (board[0][0] == player &&
             board[1][1] == player &&
             board[2][2] == player) {
