@@ -56,10 +56,9 @@ public class CreditCalculator {
             return;
         }
 
-        // -------- TYPE = ANNUITY --------
+        
         if ("annuity".equals(type)) {
-            // Для аннуитетних платежів завжди потрібен interest,
-            // а з principal / payment / periods одне з трьох ми НЕ задаємо – саме його і рахуємо 
+            
 
             int knownCount = 0;
             if (principal != null) knownCount++;
