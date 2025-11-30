@@ -76,7 +76,7 @@ public class CoffeeMachine {
                 }
 
                 case "take" -> {
-                    System.out.println("I gave you $" + money);
+                    System.out.println("I gave you $" + money); // use j take cup
                     money = 0;
                 }
 
