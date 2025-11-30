@@ -51,7 +51,7 @@ public class TicTacToe {
         return false;
     }
 
-    // Проверка, есть ли пустые клетки
+    
     private static boolean isBoardFull(char[][] board) {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
@@ -63,7 +63,7 @@ public class TicTacToe {
         return true;
     }
 
-    // Этап 5: финальная логика игры от начала и до конца
+    
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
