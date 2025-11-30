@@ -67,15 +67,15 @@ public class TicTacToe {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        // создаём пустое поле 3x3 (Этап 1)
+        
         char[][] board = new char[3][3];
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                board[i][j] = ' '; // пустая клетка
+                board[i][j] = ' '; 
             }
         }
 
-        // печатаем пустое поле (Этап 5 начало)
+        
         printBoard(board);
 
         char currentPlayer = 'X'; // первым ходит X по условию
