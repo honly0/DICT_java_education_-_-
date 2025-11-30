@@ -69,19 +69,19 @@ public class MatrixProcessing {
         }
     }
 
-    // Форматирование числа: целые без .00, дробные с 2 знаками
+    
     private static String formatNumber(double x) {
         if (Math.abs(x - Math.round(x)) < 1e-9) {
             return Long.toString(Math.round(x));
         } else {
             String s = String.format(Locale.US, "%.2f", x);
-            // убрать лишние нули и точку, если нужно
+            
             s = s.replaceAll("0+$", "").replaceAll("\\.$", "");
             return s;
         }
     }
 
-    // ==== 1. Сложение матриц (этап 1/3) ====================================
+    
 
     private static void addMatrices(Scanner sc) {
         System.out.print("Enter size of first matrix: > ");
@@ -112,7 +112,7 @@ public class MatrixProcessing {
         printMatrix(c);
     }
 
-    // ==== 2. Умножение на константу (этап 2) ===============================
+    
 
     private static void multiplyByConstant(Scanner sc) {
         System.out.print("Enter size of matrix: > ");
@@ -135,7 +135,7 @@ public class MatrixProcessing {
         printMatrix(c);
     }
 
-    // ==== 3. Умножение матриц (этап 3) =====================================
+    
 
     private static void multiplyMatrices(Scanner sc) {
         System.out.print("Enter size of first matrix: > ");
