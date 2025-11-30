@@ -25,7 +25,7 @@ public class CoffeeMachine {
                     String choice = sc.nextLine();
 
                     switch (choice) {
-                        case "1" -> { // espresso
+                        case "1" -> { 
                             if (water >= 250 && beans >= 16 && cups > 0) {
                                 System.out.println("I have enough resources, making you a coffee!");
                                 water -= 250;
@@ -46,7 +46,7 @@ public class CoffeeMachine {
                             } else System.out.println("Not enough ingredients!");
                         }
 
-                        case "3" -> { // cappuccino
+                        case "3" -> { 
                             if (water >= 200 && milk >= 100 && beans >= 12 && cups > 0) {
                                 System.out.println("I have enough resources, making you a coffee!");
                                 water -= 200;
@@ -57,7 +57,7 @@ public class CoffeeMachine {
                             } else System.out.println("Not enough ingredients!");
                         }
 
-                        case "back" -> {} // просто возврат в меню
+                        case "back" -> {} 
                     }
                 }
 
