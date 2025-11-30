@@ -78,9 +78,9 @@ public class TicTacToe {
         
         printBoard(board);
 
-        char currentPlayer = 'X'; // первым ходит X по условию
+        char currentPlayer = 'X'; 
 
-        // игровой цикл - Этап 5
+        
         while (true) {
             System.out.print("Enter the coordinates: ");
             String line = scanner.nextLine();
@@ -88,7 +88,7 @@ public class TicTacToe {
             int row;
             int col;
 
-            // Проверка: введены ли числа (Этап 4)
+        
             String[] parts = line.trim().split("\\s+");
             if (parts.length != 2) {
                 System.out.println("You should enter numbers!");
@@ -103,29 +103,29 @@ public class TicTacToe {
                 continue;
             }
 
-            // Проверка диапазона координат (Этап 4)
+            
             if (row < 1 || row > 3 || col < 1 || col > 3) {
                 System.out.println("Coordinates should be from 1 to 3!");
                 continue;
             }
 
-            // Преобразуем координаты пользователя (1..3) в индексы массива (0..2)
-            int i = row - 1;     // по вертикали (сверху вниз)
-            int j = col - 1;     // по горизонтали (слева направо)
+            
+            int i = row - 1;     
+            int j = col - 1;    
 
-            // Проверка, занята ли клетка (Этап 4)
+            
             if (board[i][j] != ' ') {
                 System.out.println("This cell is occupied! Choose another one!");
                 continue;
             }
 
-            // Делаем ход текущего игрока
+            
             board[i][j] = currentPlayer;
 
-            // Печатаем поле после хода (Этап 5)
+            
             printBoard(board);
 
-            // Проверяем результат (Этап 3 + Этап 5)
+            
             if (hasWinner(board, currentPlayer)) {
                 System.out.println(currentPlayer + " wins");
                 break;
@@ -134,7 +134,7 @@ public class TicTacToe {
                 break;
             }
 
-            // Меняем игрока X ↔ O (Этап 5)
+            
             currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
         }
 
