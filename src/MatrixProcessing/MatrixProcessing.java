@@ -269,7 +269,7 @@ public class MatrixProcessing {
         System.out.println(formatNumber(det));
     }
 
-    // Рекурсивное вычисление определителя
+    
     private static double determinant(double[][] a) {
         int n = a.length;
         if (n == 1) {
