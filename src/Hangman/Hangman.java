@@ -1,30 +1,34 @@
+
+
 package Hangman;
 
-import java.util.Scanner;
 import java.util.Random;
+import java.util.Scanner;
 
 public class Hangman {
     public static void main(String[] args) {
 
-        // === ЭТАП 3 ===
-        // 1. Вывод приветствия
-        System.out.println("HANGMAN");
-
-        // 2. Список слов для игры
+        
         String[] words = {"python", "java", "javascript", "kotlin"};
 
-        // 3. Выбор случайного слова из списка
+        
         Random random = new Random();
-        String answer = words[random.nextInt(words.length)];
+        String secretWord = words[random.nextInt(words.length)];
 
-        // 4. Просим пользователя угадать слово
-        System.out.print("Guess the word: > ");
+        
+        String hint = secretWord.substring(0, 2);                
+        hint += "-".repeat(secretWord.length() - 2);             
 
         Scanner scanner = new Scanner(System.in);
+
+        System.out.println("HANGMAN");
+
+        
+        System.out.print("Guess the word " + hint + ": > ");
         String guess = scanner.nextLine();
 
-        // 5. Проверяем — угадал или нет
-        if (guess.equals(answer)) {
+        
+        if (guess.equals(secretWord)) {
             System.out.println("You survived!");
         } else {
             System.out.println("You lost!");
