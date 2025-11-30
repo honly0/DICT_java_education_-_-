@@ -250,7 +250,7 @@ public class MatrixProcessing {
         return t;
     }
 
-    // ==== 5. Определитель (этап 5) =========================================
+    
 
     private static void calculateDeterminant(Scanner sc) {
         System.out.print("Enter matrix size: > ");
