@@ -1,0 +1,163 @@
+package CreditCalculator;
+
+public class CreditCalculator {
+
+    public static void main(String[] args) {
+        
+        String type = System.getProperty("type");          
+        String principalStr = System.getProperty("principal");
+        String paymentStr = System.getProperty("payment");
+        String periodsStr = System.getProperty("periods");
+        String interestStr = System.getProperty("interest");
+
+        
+        if (type == null || interestStr == null ||
+                (!type.equals("diff") && !type.equals("annuity"))) {
+            System.out.println("Incorrect parameters.");
+            return;
+        }
+
+        
+        Double principal = parsePositiveDouble(principalStr);
+        Double payment = parsePositiveDouble(paymentStr);
+        Integer periods = parsePositiveInt(periodsStr);
+        Double interest = parsePositiveDouble(interestStr);
+
+        if (interest == null) {
+            System.out.println("Incorrect parameters.");
+            return;
+        }
+
+        
+        double i = interest / 100.0 / 12.0;  
+
+        
+        if ("diff".equals(type)) {
+            
+            if (principal == null || periods == null || payment != null) {
+                System.out.println("Incorrect parameters.");
+                return;
+            }
+
+            double totalPaid = 0.0;
+
+            for (int m = 1; m <= periods; m++) {
+                
+                double d = principal / periods
+                        + i * (principal - principal * (m - 1) / periods);
+                int monthlyPayment = (int) Math.ceil(d); 
+                totalPaid += monthlyPayment;
+
+                System.out.printf("Month %d: payment is %d%n", m, monthlyPayment);
+            }
+
+            int overpayment = (int) Math.round(totalPaid - principal);
+            System.out.printf("Overpayment = %d%n", overpayment);
+            return;
+        }
+
+        
+        if ("annuity".equals(type)) {
+            
+
+            int knownCount = 0;
+            if (principal != null) knownCount++;
+            if (payment != null) knownCount++;
+            if (periods != null) knownCount++;
+
+            if (knownCount != 2) {
+                System.out.println("Incorrect parameters.");
+                return;
+            }
+
+            
+            if (principal != null && payment != null && periods == null) {
+
+                double A = payment;
+                double P = principal;
+
+                int n = (int) Math.ceil(
+                        Math.log(A / (A - i * P)) / Math.log(1 + i)
+                );
+
+                
+                int years = n / 12;
+                int months = n % 12;
+
+                StringBuilder sb = new StringBuilder("It will take ");
+                if (years > 0) {
+                    sb.append(years).append(" year");
+                    if (years > 1) sb.append("s");
+                    if (months > 0) sb.append(" and ");
+                }
+                if (months > 0) {
+                    sb.append(months).append(" month");
+                    if (months > 1) sb.append("s");
+                }
+                sb.append(" to repay this loan!");
+                System.out.println(sb);
+
+                int overpayment = (int) Math.round(A * n - P);
+                System.out.printf("Overpayment = %d%n", overpayment);
+                return;
+            }
+
+            
+            if (principal != null && payment == null && periods != null) {
+                double P = principal;
+                int n = periods;
+
+                
+                double pow = Math.pow(1 + i, n);
+                double A = P * (i * pow / (pow - 1));
+                int annuityPayment = (int) Math.ceil(A); 
+
+                System.out.printf("Your annuity payment = %d!%n", annuityPayment);
+
+                int overpayment = (int) Math.round(annuityPayment * n - P);
+                System.out.printf("Overpayment = %d%n", overpayment);
+                return;
+            }
+
+            if (principal == null && payment != null && periods != null) {
+                double A = payment;
+                int n = periods;
+
+                double pow = Math.pow(1 + i, n);
+                
+                double P = A / (i * pow / (pow - 1));
+                int loanPrincipal = (int) Math.floor(P); 
+
+                System.out.printf("Your loan principal = %d!%n", loanPrincipal);
+
+                int overpayment = (int) Math.round(A * n - loanPrincipal);
+                System.out.printf("Overpayment = %d%n", overpayment);
+                return;
+            }
+
+            
+            System.out.println("Incorrect parameters.");
+        }
+    }
+
+
+    private static Integer parsePositiveInt(String value) {
+        if (value == null) return null;
+        try {
+            int v = Integer.parseInt(value);
+            return v > 0 ? v : null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private static Double parsePositiveDouble(String value) {
+        if (value == null) return null;
+        try {
+            double v = Double.parseDouble(value);
+            return v > 0 ? v : null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+}
