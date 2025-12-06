@@ -91,7 +91,7 @@ public class RockPaperScissors {
         int rating = 0;
         File file = new File("rating.txt");
         if (!file.exists()) {
-            return rating; // файла нет — рейтинг 0
+            return rating; 
         }
 
         try (Scanner fileScanner = new Scanner(file)) {
@@ -101,7 +101,7 @@ public class RockPaperScissors {
                 if (fileScanner.hasNextInt()) {
                     score = fileScanner.nextInt();
                 } else {
-                    // если формат кривой — пропускаем
+                    
                     fileScanner.nextLine();
                     continue;
                 }
@@ -111,19 +111,19 @@ public class RockPaperScissors {
                 }
             }
         } catch (FileNotFoundException e) {
-            // если что-то пошло не так — считаем, что рейтинг 0
+            
             rating = 0;
         }
         return rating;
     }
 
     /**
-     * ЭТАП 5: вычисление результата игры для произвольного списка опций.
+     * 
      *
-     * @param userChoice      выбор пользователя
-     * @param computerChoice  выбор компьютера
-     * @param options         список всех возможных опций в заданном порядке
-     * @return "win", "lose" или "draw"
+     * @param userChoice      
+     * @param computerChoice 
+     * @param options         
+     * @return 
      */
     private static String getResult(String userChoice, String computerChoice, List<String> options) {
         if (userChoice.equals(computerChoice)) {
@@ -133,8 +133,7 @@ public class RockPaperScissors {
         int n = options.size();
         int userIndex = options.indexOf(userChoice);
 
-        // Список всех остальных опций, начиная со следующей после userChoice,
-        // затем добавляем оставшиеся с начала списка до userChoice.
+        
         List<String> others = new ArrayList<>();
         for (int i = userIndex + 1; i < n; i++) {
             others.add(options.get(i));
@@ -143,12 +142,11 @@ public class RockPaperScissors {
             others.add(options.get(i));
         }
 
-        // Первая половина списка others — те, кто сильнее userChoice (user проигрывает этим опциям)
-        // Вторая половина — те, кого побеждает userChoice (user выигрывает)
+        
         int half = others.size() / 2;
 
-        List<String> losingTo = others.subList(0, half);      // опции, которые бьют userChoice
-        // List<String> winningOver = others.subList(half, others.size()); // эти бьёт userChoice
+        List<String> losingTo = others.subList(0, half);      
+        
 
         if (losingTo.contains(computerChoice)) {
             return "lose";
