@@ -65,10 +65,10 @@ public class RockPaperScissors {
             
             String computerChoice = options.get(random.nextInt(options.size()));
 
-            // ===== ЭТАП 1/2/5: определение результата (win/lose/draw) =====
+            
             String result = getResult(userInput, computerChoice, options);
 
-            // ===== ЭТАП 4: начисление очков =====
+            
             switch (result) {
                 case "win":
                     rating += 100;
@@ -87,10 +87,6 @@ public class RockPaperScissors {
         scanner.close();
     }
 
-    /**
-     * ЭТАП 4: загрузка рейтинга из файла rating.txt
-     * Формат файла: "Name score" на каждой строке.
-     */
     private static int loadRating(String userName) {
         int rating = 0;
         File file = new File("rating.txt");
