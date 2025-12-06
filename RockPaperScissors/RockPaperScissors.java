@@ -1,0 +1,157 @@
+package RockPaperScissors;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.*;
+
+
+public class RockPaperScissors {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter your name: ");
+        String name = scanner.nextLine().trim();
+        System.out.println("Hello, " + name);
+
+        int rating = loadRating(name);
+        
+        String optionsLine = scanner.nextLine().trim();
+        List<String> options;
+        if (optionsLine.isEmpty()) {
+            options = Arrays.asList("rock", "paper", "scissors");
+        } else {
+            String[] parts = optionsLine.split(",");
+            List<String> tmp = new ArrayList<>();
+            for (String p : parts) {
+                String opt = p.trim();
+                if (!opt.isEmpty()) {
+                    tmp.add(opt);
+                }
+            }
+            
+            if (tmp.isEmpty()) {
+                options = Arrays.asList("rock", "paper", "scissors");
+            } else {
+                options = tmp;
+            }
+        }
+
+        System.out.println("Okay, let's start");
+
+        Random random = new Random();
+
+        
+        while (true) {
+            String userInput = scanner.nextLine().trim();
+
+            
+            if (userInput.equals("!exit")) {
+                System.out.println("Bye!");
+                break;
+            }
+
+            
+            if (userInput.equals("!rating")) {
+                System.out.println("Your rating: " + rating);
+                continue;
+            }
+
+            
+            if (!options.contains(userInput)) {
+                System.out.println("Invalid input");
+                continue;
+            }
+
+            
+            String computerChoice = options.get(random.nextInt(options.size()));
+
+            
+            String result = getResult(userInput, computerChoice, options);
+
+            
+            switch (result) {
+                case "win":
+                    rating += 100;
+                    System.out.println("Well done. The computer chose " + computerChoice + " and failed");
+                    break;
+                case "draw":
+                    rating += 50;
+                    System.out.println("There is a draw (" + computerChoice + ")");
+                    break;
+                case "lose":
+                    System.out.println("Sorry, but the computer chose " + computerChoice);
+                    break;
+            }
+        }
+
+        scanner.close();
+    }
+
+    private static int loadRating(String userName) {
+        int rating = 0;
+        File file = new File("rating.txt");
+        if (!file.exists()) {
+            return rating; 
+        }
+
+        try (Scanner fileScanner = new Scanner(file)) {
+            while (fileScanner.hasNext()) {
+                String name = fileScanner.next();
+                int score = 0;
+                if (fileScanner.hasNextInt()) {
+                    score = fileScanner.nextInt();
+                } else {
+                    
+                    fileScanner.nextLine();
+                    continue;
+                }
+                if (name.equals(userName)) {
+                    rating = score;
+                    break;
+                }
+            }
+        } catch (FileNotFoundException e) {
+            
+            rating = 0;
+        }
+        return rating;
+    }
+
+    /**
+     * 
+     *
+     * @param userChoice      
+     * @param computerChoice 
+     * @param options         
+     * @return 
+     */
+    private static String getResult(String userChoice, String computerChoice, List<String> options) {
+        if (userChoice.equals(computerChoice)) {
+            return "draw";
+        }
+
+        int n = options.size();
+        int userIndex = options.indexOf(userChoice);
+
+        
+        List<String> others = new ArrayList<>();
+        for (int i = userIndex + 1; i < n; i++) {
+            others.add(options.get(i));
+        }
+        for (int i = 0; i < userIndex; i++) {
+            others.add(options.get(i));
+        }
+
+        
+        int half = others.size() / 2;
+
+        List<String> losingTo = others.subList(0, half);      
+        
+
+        if (losingTo.contains(computerChoice)) {
+            return "lose";
+        } else {
+            return "win";
+        }
+    }
+}
