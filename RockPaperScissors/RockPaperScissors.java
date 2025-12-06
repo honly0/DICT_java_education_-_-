@@ -4,7 +4,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.*;
 
-/
+
 public class RockPaperScissors {
 
     public static void main(String[] args) {
@@ -14,13 +14,10 @@ public class RockPaperScissors {
         System.out.println("Hello, " + name);
 
         int rating = loadRating(name);
-
-        // ===== ЭТАП 5: чтение списка опций =====
-        // Пользователь вводит строку с опциями через запятую или пустую строку
+        
         String optionsLine = scanner.nextLine().trim();
         List<String> options;
         if (optionsLine.isEmpty()) {
-            // по умолчанию: камень, ножницы, бумага
             options = Arrays.asList("rock", "paper", "scissors");
         } else {
             String[] parts = optionsLine.split(",");
@@ -31,7 +28,7 @@ public class RockPaperScissors {
                     tmp.add(opt);
                 }
             }
-            // На всякий случай, если пользователь введёт всякий мусор
+            
             if (tmp.isEmpty()) {
                 options = Arrays.asList("rock", "paper", "scissors");
             } else {
