@@ -40,29 +40,29 @@ public class RockPaperScissors {
 
         Random random = new Random();
 
-        // ===== ЭТАП 3/4/5: основной игровой цикл =====
+        
         while (true) {
             String userInput = scanner.nextLine().trim();
 
-            // Команда выхода
+            
             if (userInput.equals("!exit")) {
                 System.out.println("Bye!");
                 break;
             }
 
-            // Команда показа рейтинга (ЭТАП 4)
+            
             if (userInput.equals("!rating")) {
                 System.out.println("Your rating: " + rating);
                 continue;
             }
 
-            // Проверяем, что введённая строка — одна из опций
+            
             if (!options.contains(userInput)) {
                 System.out.println("Invalid input");
                 continue;
             }
 
-            // ===== ЭТАП 2: случайный выбор компьютера =====
+            
             String computerChoice = options.get(random.nextInt(options.size()));
 
             // ===== ЭТАП 1/2/5: определение результата (win/lose/draw) =====
