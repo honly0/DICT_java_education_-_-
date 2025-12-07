@@ -88,14 +88,13 @@ public class CurrencyExchange {
                     "1 %s = %.6f EUR%n%n", baseCode.toUpperCase(Locale.ROOT), eurRate);
         }
 
-        // ===== ЭТАП 4. Калькулятор с кешированием курсов =====
         System.out.println("=== Currency converter with cache (Stage 4) ===");
         System.out.println("Base currency stays the same: " + baseCode.toUpperCase(Locale.ROOT));
 
-        // кеш для курсов: ключ = целевая валюта (в верхнем регистре), значение = курс
+        
         Map<String, Double> cache = new HashMap<>();
 
-        // по условию сразу кладём в кеш USD и EUR, если они есть
+        
         if (json.has("usd") && !baseCode.equals("usd")) {
             cache.put("USD", json.getJSONObject("usd").getDouble("rate"));
         }
@@ -107,14 +106,14 @@ public class CurrencyExchange {
             System.out.print("\nEnter target currency code (empty line to exit): ");
             String targetCode = scanner.nextLine().trim();
             if (targetCode.isEmpty()) {
-                break; // выходим из цикла — больше обменов не требуется
+                break; 
             }
             targetCode = targetCode.toUpperCase(Locale.ROOT);
 
             System.out.print("Enter amount you want to exchange: ");
             String amountLine = scanner.nextLine().trim();
             if (amountLine.isEmpty()) {
-                // пустая строка — тоже выход
+                
                 break;
             }
             double amount = Double.parseDouble(amountLine);
@@ -126,11 +125,10 @@ public class CurrencyExchange {
                 System.out.println("It is in the cache!");
             } else {
                 System.out.println("Sorry, but it is not in the cache!");
-                // берём курс из уже полученного JSON
                 String key = targetCode.toLowerCase(Locale.ROOT);
                 if (json.has(key)) {
                     rate = json.getJSONObject(key).getDouble("rate");
-                    cache.put(targetCode, rate); // кладём в кеш
+                    cache.put(targetCode, rate);
                 } else {
                     System.out.println("No rate for currency " + targetCode + " in floatrates data.");
                     continue;
