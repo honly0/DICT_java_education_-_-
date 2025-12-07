@@ -56,12 +56,12 @@ public class CurrencyExchange {
                 "I will get %.2f MAD from the sale of %.2f mycoins.%n%n",
                 mad, mycoinsStage2);
 
-        // ===== ЭТАП 3. Получаем курсы с сайта FloatRates (USD и EUR) =====
+        
         System.out.println("=== Online exchange rates from floatrates.com (Stage 3) ===");
         System.out.print("Enter base currency code (например, USD): ");
         String baseCode = scanner.nextLine().trim().toLowerCase(Locale.ROOT);
 
-        // создаём HTTP-клиент
+
         HttpClient client = HttpClient.newHttpClient();
 
         String url = "http://www.floatrates.com/daily/" + baseCode + ".json";
@@ -74,10 +74,9 @@ public class CurrencyExchange {
                 HttpResponse.BodyHandlers.ofString()
         );
 
-        // разбираем JSON-ответ
+        
         JSONObject json = new JSONObject(response.body());
 
-        // На сайте все коды валют в JSON идут в нижнем регистре
         if (json.has("usd")) {
             double usdRate = json.getJSONObject("usd").getDouble("rate");
             System.out.printf(Locale.US,
