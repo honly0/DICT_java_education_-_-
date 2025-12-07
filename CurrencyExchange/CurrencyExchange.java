@@ -29,12 +29,11 @@ public class CurrencyExchange {
         System.out.printf(Locale.US,
                 "The total amount of dollars: %.2f%n%n", dollars);
 
-        // ===== ЭТАП 2. Конвертация mycoin в несколько фиксированных валют =====
-        // курсы можно поменять, если хочешь
-        final double RATE_ARS = 0.82;    // 1 mycoin = 0.82 ARS
-        final double RATE_HNL = 0.17;    // 1 mycoin = 0.17 HNL
-        final double RATE_AUD = 1.9622;  // 1 mycoin = 1.9622 AUD
-        final double RATE_MAD = 0.208;   // 1 mycoin = 0.208 MAD
+        
+        final double RATE_ARS = 0.82; 
+        final double RATE_HNL = 0.17;    
+        final double RATE_AUD = 1.9622;  
+        final double RATE_MAD = 0.208;   
 
         System.out.print("Enter amount of mycoins for multi-currency exchange: ");
         double mycoinsStage2 = Double.parseDouble(scanner.nextLine());
